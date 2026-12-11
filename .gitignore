@@ -1,0 +1,25 @@
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+/.zed/
+*.swp
+.env
+.env.*
+auth.json
+
+# Agents
+/.agents/
+/.ai/
+/.amp/
+/.claude/
+/.codex/
+/.cursor/
+/.gemini/
+/.junie/
+/.windsurf/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+/boost.json
+/.mcp.json
