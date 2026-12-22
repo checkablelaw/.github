@@ -1,21 +1,28 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="art/readme-banner-dark.png">
-  <img src="art/readme-banner-light.png" alt="Checkable Law: Open standards for legal claims anyone can check. Who stands behind a claim and what the law said that day, each with a fingerprint and a free checker." width="1600">
-</picture>
+<img src="art/header.webp" width="840" alt="Checkable Law">
 
 # Checkable Law
 
 [Checkable Law](https://checkablelaw.org) publishes open standards and tools for legal claims that anyone can check: each standard publishes its text and its test vectors, so anyone can run the check again.
 
-Standards:
+Checkable Law is an alpha platform. You can check a citation, a register or a seal today. VCRS and VLRS are drafts, SEAL 1.0 is released, and Findings and Benchmark show fictional examples only.
 
-- [VCRS](https://vcrs.org): how a claimant register shows who stands behind a collective action. Source: [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs).
-- [VLRS](https://vlrs.org): checkable citations of law, and references resolved against a date. Source: [checkablelaw/vlrs](https://github.com/checkablelaw/vlrs).
-- [Seal](https://github.com/checkablelaw/seal): the fingerprint, canonical JSON and statement that VCRS and VLRS rest on.
+New here? [Run your first check](https://checkablelaw.org/docs/first-check) on a real citation of Dutch law, or start with [the documentation](https://checkablelaw.org/docs).
 
-Tools:
+## Standards
 
-- [Checkable CLI](https://github.com/checkablelaw/checkable-cli): `check`, one binary that checks law against VLRS, registers against VCRS and seals against Seal.
-- [VCRS for PHP](https://github.com/checkablelaw/vcrs-php): the PHP validator for VCRS.
+| Standard | What it covers | Latest release |
+|---|---|---|
+| [VCRS](https://github.com/checkablelaw/vcrs) | How a claimant register shows who stands behind a collective action | [0.2.0-beta.1](https://vcrs.org/versions), a draft for consultation |
+| [VLRS](https://github.com/checkablelaw/vlrs) | Checkable citations of law, and references resolved against a date | [0.1.0-beta.1](https://vlrs.org/versions), a draft for consultation |
+| [SEAL](https://github.com/checkablelaw/seal) | How to show that a file existed no later than a given time. VCRS and VLRS rest on it | [1.0](https://github.com/checkablelaw/seal/blob/main/SPEC.md) |
+
+## Tools
+
+| Tool | What it does | Guide |
+|---|---|---|
+| [Checkable CLI](https://github.com/checkablelaw/cli) | `check`, one binary that checks law against VLRS, registers against VCRS and seals against SEAL | [Installation](https://checkablelaw.org/docs/installation) |
+| [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | The PHP validator for VCRS | [VCRS for PHP](https://checkablelaw.org/docs/vcrs-for-php) |
+
+A pass covers what was checked. It is not legal advice. [What a check proves](https://checkablelaw.org/docs/what-a-check-proves) sets out the limits.
 
 [Steddle Group B.V.](https://steddle.com) hosts Checkable Law and is its first contributor. [The governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md) says who decides, how to contribute and what Steddle holds for the project.
