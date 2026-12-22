@@ -22,7 +22,8 @@ New here? [Run your first check](https://checkablelaw.org/docs/first-check) on a
 |---|---|---|
 | [Checkable CLI](https://github.com/checkablelaw/cli) | `check`, one binary that checks law against VLRS, registers against VCRS and seals against SEAL | [Installation](https://checkablelaw.org/docs/installation) |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | The PHP validator for VCRS | [VCRS for PHP](https://checkablelaw.org/docs/vcrs-for-php) |
+| [VLRS check](https://github.com/checkablelaw/actions/tree/main/vlrs-check) | A GitHub Action that checks whether a project's reference faults match the format VLRS shares. In alpha | [VLRS check](https://checkablelaw.org/docs/vlrs-check) |
 
-A pass covers what was checked. It is not legal advice. [What a check proves](https://checkablelaw.org/docs/what-a-check-proves) sets out the limits.
+A pass is not legal advice. [What a check proves](https://checkablelaw.org/docs/what-a-check-proves) sets out what it covers and what it doesn't.
 
 [Steddle Group B.V.](https://steddle.com) hosts Checkable Law and is its first contributor. [The governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md) says who decides, how to contribute and what Steddle holds for the project.

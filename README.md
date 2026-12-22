@@ -9,7 +9,7 @@ This repository holds Checkable Law's [profile](profile/README.md), which GitHub
 
 Checkable Law's site is [checkablelaw.org](https://checkablelaw.org).
 
-The full list of standards and tools stands in the profile alone. A repository's README shows the ones it works with and links to [the organisation's page](https://github.com/checkablelaw) for the rest.
+Only the profile lists every standard and tool. A repository's README shows the ones it works with and links to [the organisation's page](https://github.com/checkablelaw) for the rest.
 
 ## Licence
 
