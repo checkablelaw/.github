@@ -24,7 +24,7 @@ Conformance to a Checkable Law standard never depends on a Steddle product or se
 
 ## What Steddle holds for the project
 
-Steddle holds the names, the domains and the GitHub organisation on behalf of Checkable Law, and pays for the hosting. It transfers them to Checkable Law once Checkable Law has a legal entity of its own.
+Steddle holds the names, the domains and the GitHub organisation on behalf of Checkable Law, and transfers them to Checkable Law once Checkable Law has a legal entity of its own. Steddle pays for hosting.
 
 ## What comes next
 
