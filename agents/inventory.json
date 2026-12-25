@@ -1,0 +1,378 @@
+{
+  "format": "checkablelaw.ecosystem-inventory/0.1-draft",
+  "components": [
+    {
+      "id": "github",
+      "name": "Profile and shared rules",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1492617585,
+        "name": ".github"
+      },
+      "interfaces": {}
+    },
+    {
+      "id": "vlrs",
+      "name": "VLRS",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "draft",
+      "repository": {
+        "id": 1492617153,
+        "name": "vlrs"
+      },
+      "interfaces": {
+        "release": {
+          "value": "0.1.0-beta.1",
+          "evidence": {
+            "repository": "vlrs",
+            "path": "README.md",
+            "pattern": "The latest release is (\\S+)\\. "
+          },
+          "stated_in": [
+            {
+              "repository": ".github",
+              "path": "profile/README.md",
+              "text": "| [VLRS](https://github.com/checkablelaw/vlrs) | Checkable citations of law, and references resolved against a date | [{value}](https://checkablelaw.org/standards/vlrs/versions), a draft for consultation |"
+            }
+          ]
+        },
+        "draft": {
+          "value": "0.1.0-beta.2",
+          "evidence": {
+            "repository": "vlrs",
+            "path": "README.md",
+            "pattern": "This folder holds (\\S+), "
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "vcrs",
+      "name": "VCRS",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "draft",
+      "repository": {
+        "id": 1492616785,
+        "name": "vcrs"
+      },
+      "interfaces": {
+        "release": {
+          "value": "0.2.0-beta.1",
+          "evidence": {
+            "repository": "vcrs",
+            "path": "README.md",
+            "pattern": "The latest release is (\\S+)\\. "
+          },
+          "stated_in": [
+            {
+              "repository": ".github",
+              "path": "profile/README.md",
+              "text": "| [VCRS](https://github.com/checkablelaw/vcrs) | How a claimant register shows who stands behind a collective action | [{value}](https://checkablelaw.org/standards/vcrs/versions), a draft for consultation |"
+            }
+          ]
+        },
+        "draft": {
+          "value": "0.2.0-beta.2",
+          "evidence": {
+            "repository": "vcrs",
+            "path": "README.md",
+            "pattern": "This folder holds (\\S+), "
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "seal",
+      "name": "SEAL",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1492617031,
+        "name": "seal"
+      },
+      "interfaces": {
+        "release": {
+          "value": "1.0",
+          "evidence": {
+            "repository": "seal",
+            "path": "SPEC.md",
+            "pattern": "^Seal (\\S+), specification"
+          },
+          "stated_in": [
+            {
+              "repository": ".github",
+              "path": "profile/README.md",
+              "text": "SEAL {value} is released"
+            },
+            {
+              "repository": ".github",
+              "path": "profile/README.md",
+              "text": "[{value}](https://github.com/checkablelaw/seal/blob/main/SPEC.md)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cli",
+      "name": "Checkable CLI",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1492617686,
+        "name": "cli"
+      },
+      "interfaces": {
+        "release": {
+          "value": "0.1.0",
+          "evidence": {
+            "repository": "cli",
+            "path": "Cargo.toml",
+            "pattern": "^version = \"([^\"]+)\""
+          },
+          "stated_in": [
+            {
+              "repository": "cli",
+              "path": "README.md",
+              "text": "Checkable CLI {value} is a pre-release"
+            },
+            {
+              "repository": "docs",
+              "path": "installation.md",
+              "text": "Release {value} runs on macOS and Linux"
+            }
+          ]
+        },
+        "vlrs-release": {
+          "value": "0.1.0-beta.1",
+          "evidence": {
+            "repository": "cli",
+            "path": "crates/checkable-vlrs/src/lib.rs",
+            "pattern": "RELEASED: &\\[&str\\] = &\\[\"([^\"]+)\"\\]"
+          },
+          "stated_in": []
+        },
+        "vlrs-draft": {
+          "value": "0.1.0-beta.2",
+          "evidence": {
+            "repository": "cli",
+            "path": "crates/checkable-vlrs/src/lib.rs",
+            "pattern": "DRAFT: &str = \"([^\"]+)\""
+          },
+          "stated_in": []
+        },
+        "vcrs-draft": {
+          "value": "0.2.0-beta.2",
+          "evidence": {
+            "repository": "cli",
+            "path": "crates/checkable-vcrs/src/lib.rs",
+            "pattern": "STANDARD_VERSION: &str = \"([^\"]+)\""
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "vcrs-php",
+      "name": "VCRS for PHP",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1492616923,
+        "name": "vcrs-php"
+      },
+      "interfaces": {
+        "vcrs-draft": {
+          "value": "0.2.0-beta.2",
+          "evidence": {
+            "repository": "vcrs-php",
+            "path": "src/Vcrs.php",
+            "pattern": "VERSION = '([^']+)'"
+          },
+          "stated_in": [
+            {
+              "repository": "vcrs-php",
+              "path": "README.md",
+              "text": "implements the VCRS {value} draft"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "name": "GitHub Actions",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1506461447,
+        "name": "actions"
+      },
+      "interfaces": {}
+    },
+    {
+      "id": "vlrs-check",
+      "name": "VLRS check, now in GitHub Actions",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "moved",
+      "repository": {
+        "id": 1502335557,
+        "name": "vlrs-check"
+      },
+      "interfaces": {
+        "moved-to": {
+          "value": "checkablelaw/actions/vlrs-check",
+          "evidence": {
+            "repository": "vlrs-check",
+            "path": "README.md",
+            "pattern": "Use it as `([^`]+)`"
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "docs",
+      "name": "Guides",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1506350847,
+        "name": "docs"
+      },
+      "interfaces": {}
+    },
+    {
+      "id": "clfs",
+      "name": "CLFS",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "draft",
+      "repository": {
+        "id": 1506462365,
+        "name": "clfs"
+      },
+      "interfaces": {
+        "submission": {
+          "value": "checkablelaw.finding-submission/0.1-draft",
+          "evidence": {
+            "repository": "clfs",
+            "path": "README.md",
+            "pattern": "^\\| `(checkablelaw\\.finding-submission/0\\.1-draft)`"
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "benchmark",
+      "name": "Benchmark",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1506291244,
+        "name": "benchmark"
+      },
+      "interfaces": {
+        "release": {
+          "value": "0.1.0",
+          "evidence": {
+            "repository": "benchmark",
+            "path": "Cargo.toml",
+            "pattern": "^version = \"([^\"]+)\""
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "source-template",
+      "name": "Source template",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "active",
+      "repository": {
+        "id": 1507804826,
+        "name": "source-template"
+      },
+      "interfaces": {
+        "manifest": {
+          "value": "checkablelaw.source-manifest/0.1",
+          "evidence": {
+            "repository": "source-template",
+            "path": "README.md",
+            "pattern": "The format is `([^`]+)`"
+          },
+          "stated_in": []
+        },
+        "index": {
+          "value": "checkablelaw.source-index/0.1",
+          "evidence": {
+            "repository": "source-template",
+            "path": "README.md",
+            "pattern": "with the index `([^`]+)`"
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "engine",
+      "name": "Engine",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "draft",
+      "repository": null,
+      "brief": true,
+      "interfaces": {
+        "manifest": {
+          "value": "checkablelaw.source-manifest/0.1",
+          "evidence": {
+            "repository": "source-template",
+            "path": "README.md",
+            "pattern": "The format is `([^`]+)`"
+          },
+          "stated_in": []
+        },
+        "index": {
+          "value": "checkablelaw.source-index/0.1",
+          "evidence": {
+            "repository": "source-template",
+            "path": "README.md",
+            "pattern": "with the index `([^`]+)`"
+          },
+          "stated_in": []
+        },
+        "lookup": {
+          "value": "checkablelaw.lookup-request/0.1",
+          "evidence": {
+            "repository": "benchmark",
+            "path": "docs/adapter.md",
+            "pattern": "For `lookup`, a `([^`]+)`"
+          },
+          "stated_in": []
+        }
+      }
+    },
+    {
+      "id": "dutch-source",
+      "name": "Source of Dutch law",
+      "owner": "Steddle Group B.V.",
+      "lifecycle": "draft",
+      "repository": null,
+      "brief": true,
+      "interfaces": {
+        "manifest": {
+          "value": "checkablelaw.source-manifest/0.1",
+          "evidence": {
+            "repository": "source-template",
+            "path": "README.md",
+            "pattern": "The format is `([^`]+)`"
+          },
+          "stated_in": []
+        }
+      }
+    }
+  ],
+  "follow_ups": []
+}

@@ -6,6 +6,7 @@ This repository holds Checkable Law's [profile](profile/README.md), which GitHub
 - [How to contribute](CONTRIBUTING.md)
 - [How to report a vulnerability](SECURITY.md)
 - [Who has contributed](CONTRIBUTORS.md)
+- [The rules for agents, and the inventory of components](agents/README.md)
 
 Checkable Law's site is [checkablelaw.org](https://checkablelaw.org).
 

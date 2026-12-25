@@ -1,0 +1,47 @@
+name: Ecosystem
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Inventory, pages and shared rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tests
+        run: python3 -m unittest agents/test_ecosystem.py
+      - name: Inventory, pages, links, names and skills
+        run: python3 agents/ecosystem.py validate
+      - name: Affected components
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+        run: python3 agents/ecosystem.py affected --base "$BASE"
+
+  reconcile:
+    name: Public repositories against the inventory
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The job's own read-only token, because GitHub limits anonymous requests per address.
+      - run: python3 agents/ecosystem.py reconcile
+        env:
+          GH_TOKEN: ${{ github.token }}
