@@ -78,7 +78,7 @@
           "evidence": {
             "repository": "vcrs",
             "path": "README.md",
-            "pattern": "This folder holds (\\S+), "
+            "pattern": "This folder holds (?:\\[the draft of )?(\\d[\\w.-]*)(?:, |\\]\\()"
           },
           "stated_in": []
         }
