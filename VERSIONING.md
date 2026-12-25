@@ -12,7 +12,7 @@ Four kinds of things carry an identifier, and they change for different reasons:
 |---|---|---|---|
 | Software: Engine, CLI, libraries, Actions, Benchmark, a Source's code | A [SemVer](https://semver.org) version, with a tag such as `v0.1.0` | Checkable CLI `0.1.0` | A release is published |
 | Data: a Source package | The SHA-256 of its `source.json`, which lists the fingerprint of every other file in it | `sha256:` followed by 64 hexadecimal characters | Any byte in the package changes |
-| A standard | Its edition, at an address that never changes | VLRS `0.1.0-beta.1` | The standard releases a new edition |
+| A standard | Its edition. A new edition gets [an address that never changes](#tags-and-addresses) | VLRS `0.1.0-beta.1` | The standard releases a new edition |
 | The website and the guides | The commit that was deployed | A full commit hash | Every deployment |
 
 None of them follows from another:
@@ -55,7 +55,7 @@ For example, starting from a released `0.1.0`:
 | Code moves between modules, and no answer changes | None. Use the commit |
 | Tests, comments or the README change | None. Use the commit |
 
-A number in a manifest such as `Cargo.toml` isn't a release. Only a tag with a published release is.
+A number in a manifest such as `Cargo.toml` isn't a release. For software, only a tagged package with a published release is an official release.
 
 Never lower a published version, reuse its number or move its tag. A component that already has a release continues from there. Checkable CLI has released `0.1.0`, so it doesn't go back to `0.0.1`.
 
@@ -72,14 +72,15 @@ This doesn't apply to a published edition of a standard. People may have cited i
 The software that takes part in the public beta gets the same version, `v1.0.0-beta.1`, on one tested set of commits. A part that isn't ready is left out, with the reason. Going there from any `0.x` version is fine, and nobody has to publish the versions in between.
 
 - A correction to the beta is `v1.0.0-beta.2`, then `beta.3`. Parts that didn't change keep the version they have, and the new set names it.
-- A beta may still break its contract. Depend on the exact version, not on a range.
-- `v1.0.0` is released together too, once the contracts have held in use. It needs its own approval.
+- A beta may still break its contract. The changelog describes each breaking change and the steps to migrate. Depend on the exact version, not on a range.
+- An older beta gets no fixes or other support, unless we explicitly decide otherwise. It stays available, so users can go back to it.
+- A package gets its stable `v1.0.0` once its contract has held in use. Packages don't have to get there together, and each `v1.0.0` needs its own approval. A shared manifest records which versions were tested together.
 
 Standards, Source data and the website keep their own identifiers and don't get this number.
 
 ## After 1.0.0
 
-Each repository then follows SemVer by itself:
+From its stable `v1.0.0`, each package follows SemVer on its own:
 
 | Change | Raises | Example from `1.0.0` |
 |---|---|---|
@@ -87,11 +88,42 @@ Each repository then follows SemVer by itself:
 | A new option, field or supported edition that existing users can ignore | Minor | `1.1.0` |
 | A removed option, a renamed field, another exit code or an edition that's no longer read | Major | `2.0.0` |
 
-Versions of different repositories will then differ. Each release names the versions, editions and digests it was tested with.
+Versions of different packages will then differ. Each release names the versions, editions and digests it was tested with.
 
-## Tags
+## How changes reach main
+
+The rules depend on the package's own version. The first column covers the work toward the beta too.
+
+| | Until the package's own stable `v1.0.0` | From that `v1.0.0` |
+|---|---|---|
+| A maintainer's own work | Pushed to `main` directly, or through a pull request | Through a pull request. `main` is protected |
+| A contribution from outside | Through a pull request | Through a pull request |
+| CI | Has to pass. After a direct push, it runs on `main` | Has to pass before the merge |
+| Independent review | Required for a risky change | Required for every functional change |
+| A change that breaks the contract | Allowed, with migration steps in the changelog | Waits for the next major version |
+
+Never force-push `main`.
+
+A change is risky at least when it can alter:
+
+- the outcome of a check
+- what gets published
+- who has access or may do something
+- how one party's data is kept apart from another's
+
+Stricter rules stay in force. A standard's own governance still decides how its text changes, and every release of software or a Source package, a beta included, has to pass [the release guide](RELEASING.md). Being on `main` doesn't approve a change for release: a version bump, tag, release, package, deployment or new required check needs a maintainer's approval first.
+
+### CI before the beta
+
+A repository needs CI before it can take part in the beta. Its required tests, at least the check its README names, run on every pull request and every push to `main`.
+
+This is still open work. On 25 December 2026 the repositories of [CLFS](https://github.com/checkablelaw/clfs), [the guides](https://github.com/checkablelaw/docs), [SEAL](https://github.com/checkablelaw/seal) and [VCRS](https://github.com/checkablelaw/vcrs) had no CI workflow. In [Actions](https://github.com/checkablelaw/actions), the tests of `submit-finding` ran only when its own files or its workflow changed.
+
+## Tags and addresses
+
+These rules apply to new releases. Earlier ones stay as they were published: Checkable CLI `v0.1.0` keeps its lightweight tag, and SEAL 1.0 remains [the specification in its repository](https://github.com/checkablelaw/seal/blob/main/SPEC.md).
 
 - Software gets an annotated tag, `v` followed by the version, on the reviewed commit. A tag never moves.
 - A version with a suffix, such as `v1.0.0-beta.1`, is marked as a pre-release on GitHub.
 - One tag covers all the Actions in [their repository](https://github.com/checkablelaw/actions). There's no moving tag such as `v1` while they're in alpha.
-- A standard's edition is a folder of files that never change, such as [VLRS `0.1.0-beta.1`](https://github.com/checkablelaw/vlrs/tree/main/releases/0.1.0-beta.1). [VCRS](https://github.com/checkablelaw/vcrs/blob/main/GOVERNANCE.md#changes-and-versions) and [VLRS](https://github.com/checkablelaw/vlrs/blob/main/GOVERNANCE.md#changes-and-versions) say in their own governance which change raises which number.
+- A new edition of a standard gets a folder of files that never change, at an address of its own, such as [VLRS `0.1.0-beta.1`](https://github.com/checkablelaw/vlrs/tree/main/releases/0.1.0-beta.1). [VCRS](https://github.com/checkablelaw/vcrs/blob/main/GOVERNANCE.md#changes-and-versions) and [VLRS](https://github.com/checkablelaw/vlrs/blob/main/GOVERNANCE.md#changes-and-versions) say in their own governance which change raises which number.

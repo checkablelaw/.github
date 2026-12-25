@@ -2,7 +2,7 @@
 
 How a version of Checkable Law software or a Source package gets published. [The versioning policy](VERSIONING.md) says which number it gets. A standard's edition follows that standard's own governance.
 
-**Nobody tags, publishes or makes a repository public without approval for that exact commit.** While Steddle is the steward, [the governance](GOVERNANCE.md), a draft, leaves that decision with Steddle. A green check isn't an approval.
+**Nobody tags, publishes, deploys or makes a repository public without a maintainer's approval for that exact commit.** A version bump or a new required check also needs a maintainer's approval first. While Steddle is the steward, [the governance](GOVERNANCE.md), a draft, leaves that decision with Steddle. A green check isn't an approval.
 
 ## The order
 
@@ -19,7 +19,7 @@ A changed candidate is a new candidate. Freeze it again and repeat every check t
 
 ## 1. Freeze the candidate
 
-Write one row for each repository or service in the release. A release of one repository has one row, plus the versions it was tested with. For a shared release, also list every part that's left out, with the reason.
+Write one row for each repository or service in the release. A release of one repository has one row, plus the versions it was tested with. For a shared release, also list every part that's left out, with the reason. After the first shared beta, a part that didn't change keeps its version, unless it moves to its stable `v1.0.0`.
 
 | Field | What to write |
 |---|---|
@@ -39,7 +39,10 @@ Say for each result who has seen it: only its author, a reviewer in private, or 
 ## 2. Check the candidate
 
 - [ ] The version in the code, the lockfile, the changelog and the documentation agree.
-- [ ] CI is green on this commit. A cancelled or skipped job isn't green.
+- [ ] The changelog describes each breaking change and the steps to migrate, or says there is none.
+- [ ] If the package already has a stable `v1.0.0`, a breaking change raises the major version.
+- [ ] Every change since the previous release that needs an independent review under [the rules for `main`](VERSIONING.md#how-changes-reach-main) has had one. For a first release, that covers every change so far. The manifest's evidence names the commit and the reviewer. If a review is missing, get it before the release.
+- [ ] Every CI job that ran on this commit passed, and no [required test](VERSIONING.md#ci-before-the-beta) is missing, cancelled or skipped. Only a conditional retry that isn't needed, because CI has already passed, may be skipped.
 - [ ] Every command in the repository's README and contributing guide works in a new clone of this commit.
 - [ ] The files people will download were built from this commit, and each has a SHA-256.
 - [ ] A clean machine can install it by following the public guide, without files from an earlier build.
@@ -53,7 +56,7 @@ Say for each result who has seen it: only its author, a reviewer in private, or 
 - [ ] They record the commit, the system, the commands, the results and every place where they needed help.
 - [ ] If an AI model did the review, the record names the model.
 
-A second run by the author doesn't count as an independent check.
+A second run by the author doesn't count as an independent check. A beta needs this step too, even when its changes went to `main` without a pull request.
 
 ## 4. Check rights, history and security
 
@@ -106,4 +109,4 @@ If the fault lets a false claim pass, handle it as a vulnerability first: [the s
 
 ## Test the list without releasing
 
-Steps 1 to 6 change nothing in public, so you can run them on any commit. Stop before step 7: don't create a tag, not even to try, because pushing one can start a release. Write "not done" next to a check you couldn't do.
+Steps 1 to 6 change nothing in public, so you can run them on any commit. Stop before step 7: don't create a tag, not even to try, because pushing one can start a release. Write "not done" next to a check you couldn't do, and "doesn't apply", with the reason, next to one that has no subject in this release.
