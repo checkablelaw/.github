@@ -5,7 +5,7 @@ This repository is one part of [Checkable Law](https://github.com/checkablelaw):
 **Boundaries**
 
 - A standard (VLRS, VCRS or SEAL) sets the rules. A tool implements them and never adds a rule of its own.
-- A Source keeps one publisher's files byte for byte and lists where each article is. The Engine reads what a Source writes and never parses the publisher's files.
+- A Source keeps one publisher's files byte for byte, reads them and writes an index of where each article is. The Engine answers from that index and those files, and checks for itself that a law it reads is well-formed XML.
 - Make a change in the repository that owns the behaviour, and don't copy another repository's code or rules here.
 - You don't need another checkout, an account or the network to follow this section.
 
