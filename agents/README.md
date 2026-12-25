@@ -23,7 +23,7 @@ python3 agents/ecosystem.py sync <checkout> --check
 
 The commit is the last one that changed `ecosystem.md` or `ecosystem.py`, so other commits here don't change it. Commit those files before you run `sync`. The commit must reach `main` unchanged: after a squash or rebase, run `sync` again. A reviewer reads the change between the old and new commit before merging a new one.
 
-An `AGENTS.md` is enough for Claude Code 2.1.277 or later. Add a `CLAUDE.md` only when a session can't read `AGENTS.md`, or keep one that has rules of its own, and give it a line `@AGENTS.md`. [Claude Code's documentation](https://code.claude.com/docs/en/memory#agentsmd) lists the cases.
+An `AGENTS.md` is enough for Claude Code 2.1.277 or later. Add a `CLAUDE.md` only when a session can't read `AGENTS.md`, or keep one that has rules of its own, and give it a line `@AGENTS.md`. [Claude Code's documentation](https://code.claude.com/docs/en/memory#agents-md) lists the cases.
 
 ## Check a change in a component
 
