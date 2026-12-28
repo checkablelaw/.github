@@ -33,7 +33,7 @@
             {
               "repository": ".github",
               "path": "profile/README.md",
-              "text": "| [VLRS](https://github.com/checkablelaw/vlrs) | Checkable citations of law, and references resolved against a date | [{value}](https://checkablelaw.org/standards/vlrs/versions), a draft for consultation |"
+              "text": "| [VLRS](https://github.com/checkablelaw/vlrs), Verified Legal Reference Standard | Checkable citations of law, and references resolved against a date | [{value}](https://checkablelaw.org/standards/vlrs/versions), a draft for consultation |"
             }
           ]
         },
@@ -69,7 +69,7 @@
             {
               "repository": ".github",
               "path": "profile/README.md",
-              "text": "| [VCRS](https://github.com/checkablelaw/vcrs) | How a claimant register shows who stands behind a collective action | [{value}](https://checkablelaw.org/standards/vcrs/versions), a draft for consultation |"
+              "text": "| [VCRS](https://github.com/checkablelaw/vcrs), Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | [{value}](https://checkablelaw.org/standards/vcrs/versions), a draft for consultation |"
             }
           ]
         },

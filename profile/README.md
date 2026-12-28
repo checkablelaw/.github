@@ -12,10 +12,10 @@ New here? [Run your first check](https://checkablelaw.org/docs/first-check) on a
 
 | Standard | What it covers | Latest release |
 |---|---|---|
-| [VCRS](https://github.com/checkablelaw/vcrs) | How a claimant register shows who stands behind a collective action | [0.2.0-beta.1](https://checkablelaw.org/standards/vcrs/versions), a draft for consultation |
-| [VLRS](https://github.com/checkablelaw/vlrs) | Checkable citations of law, and references resolved against a date | [0.1.0-beta.1](https://checkablelaw.org/standards/vlrs/versions), a draft for consultation |
-| [SEAL](https://github.com/checkablelaw/seal) | How to show that a file existed no later than a given time. VCRS and VLRS rest on it | [1.0](https://github.com/checkablelaw/seal/blob/main/SPEC.md) |
-| [CLFS](https://github.com/checkablelaw/clfs) | A proposed format for exchanging reports about faults in published law | None yet, a draft for comment |
+| [VCRS](https://github.com/checkablelaw/vcrs), Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | [0.2.0-beta.1](https://checkablelaw.org/standards/vcrs/versions), a draft for consultation |
+| [VLRS](https://github.com/checkablelaw/vlrs), Verified Legal Reference Standard | Checkable citations of law, and references resolved against a date | [0.1.0-beta.1](https://checkablelaw.org/standards/vlrs/versions), a draft for consultation |
+| [SEAL](https://github.com/checkablelaw/seal), Standard for Evidence Anchoring and Linking | How to show that a file existed no later than a given time. VCRS and VLRS rest on it | [1.0](https://github.com/checkablelaw/seal/blob/main/SPEC.md) |
+| [CLFS](https://github.com/checkablelaw/clfs), Checkable Law Finding Standard | A proposed format for exchanging reports about faults in published law | None yet, a draft for comment |
 
 ## Tools
 
